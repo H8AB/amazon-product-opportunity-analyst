@@ -2,7 +2,7 @@
 
 **Amazon产品机会分析师** turns a seller's question into a sourced Amazon product or category opportunity study. The agent selects **Product Research** for product-launch decisions, **Category Market Analysis** for category/search/operating strategy, or blends both. The included local MCP collects public Amazon pages; the host agent reviews evidence and writes the decision.
 
-English is the default for this public skill, guide, baseline HTML and workbook. The original local Chinese AI-glasses study is the [worked case](examples/README.md), not a general prediction model. [Open the English AI-glasses report](examples/ai-glasses-case/report.html) · [Excel case workbook](examples/ai-glasses-case/data.xlsx) · [Report preview](examples/ai-glasses-case/preview.png). Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
+English is the default for this public skill, guide, baseline HTML and workbook. The original local Chinese AI-glasses study is the [worked case](examples/README.md), not a general prediction model. [View the shareable AI-glasses report](https://h8ab.github.io/amazon-product-opportunity-analyst/) · [Excel case workbook](examples/ai-glasses-case/data.xlsx) · [Report preview](examples/ai-glasses-case/preview.png). Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
 
 ## Capabilities
 
@@ -37,7 +37,7 @@ The agent should configure and validate each marketplace, start a bounded run, i
 | --- | --- | --- |
 | Codex | Copy `SKILL.md`, `references/` and `examples/` into `~/.codex/skills/amazon-product-opportunity-analyst/` or a project skill folder. | Register `amazon_local` as local stdio MCP. |
 | Claude Code | Copy the same files to `.claude/skills/amazon-product-opportunity-analyst/` or `~/.claude/skills/`. | Register the same local stdio MCP. |
-| WorkBuddy | Run `python3 scripts/package_skill.py`, then import its ZIP in Skills → Add Skill → Upload Skill. | Add and enable a local stdio MCP connector for the workspace. |
+| WorkBuddy | [Download the v0.1.0 skill ZIP](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/v0.1.0) or run `python3 scripts/package_skill.py`, then import it in Skills → Add Skill → Upload Skill. | Add and enable a local stdio MCP connector for the workspace. |
 
 Start a new agent session after setup. Skill upload alone does not install the MCP runtime. [Exact config shape and verification](docs/INSTALL.md). Host setup references: [Codex](https://developers.openai.com/plugins/concepts/skills), [Claude Code](https://code.claude.com/docs/en/skills), [WorkBuddy](https://open.workbuddy.cn/en/docs/skill).
 

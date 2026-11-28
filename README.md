@@ -2,7 +2,7 @@
 
 **Amazon产品机会分析师** turns a seller's question into a sourced Amazon product or category opportunity study. The agent selects **Product Research** for product-launch decisions, **Category Market Analysis** for category/search/operating strategy, or blends both. The included local MCP collects public Amazon pages; the host agent reviews evidence and writes the decision.
 
-English is the default for this public skill, guide, baseline HTML and workbook. The original local Chinese AI-glasses study is the [worked case](examples/README.md), not a general prediction model. [View the shareable AI-glasses report](https://h8ab.github.io/amazon-product-opportunity-analyst/) · [Excel case workbook](examples/ai-glasses-case/data.xlsx) · [Report preview](examples/ai-glasses-case/preview.png). Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
+English is the default for this public skill, guide, baseline HTML and workbook. The original local Chinese AI-glasses study is the [worked case](examples/README.md), not a general prediction model. **[Open the AI-glasses report](https://h8ab.github.io/amazon-product-opportunity-analyst/)** · [Download standalone HTML](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/v0.1.1) · [Download full Excel](https://raw.githubusercontent.com/H8AB/amazon-product-opportunity-analyst/main/examples/ai-glasses-case/data.xlsx) · [Report preview](examples/ai-glasses-case/preview.png). Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
 
 ## Capabilities
 
@@ -37,13 +37,13 @@ The agent should configure and validate each marketplace, start a bounded run, i
 | --- | --- | --- |
 | Codex | Copy `SKILL.md`, `references/` and `examples/` into `~/.codex/skills/amazon-product-opportunity-analyst/` or a project skill folder. | Register `amazon_local` as local stdio MCP. |
 | Claude Code | Copy the same files to `.claude/skills/amazon-product-opportunity-analyst/` or `~/.claude/skills/`. | Register the same local stdio MCP. |
-| WorkBuddy | [Download the v0.1.0 skill ZIP](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/v0.1.0) or run `python3 scripts/package_skill.py`, then import it in Skills → Add Skill → Upload Skill. | Add and enable a local stdio MCP connector for the workspace. |
+| WorkBuddy | [Download the latest skill ZIP](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/v0.1.1) or run `python3 scripts/package_skill.py`, then import it in Skills → Add Skill → Upload Skill. | Add and enable a local stdio MCP connector for the workspace. |
 
 Start a new agent session after setup. Skill upload alone does not install the MCP runtime. [Exact config shape and verification](docs/INSTALL.md). Host setup references: [Codex](https://developers.openai.com/plugins/concepts/skills), [Claude Code](https://code.claude.com/docs/en/skills), [WorkBuddy](https://open.workbuddy.cn/en/docs/skill).
 
 ## Evidence and example
 
-The original local AI-glasses run (21–22 November 2026) collected 1,761 product records across nine sites and successfully read 1,005 of 1,760 site-ASIN detail targets. The analyst proposed a US everyday camera-glasses concept at USD 69.99. The public case retains only aggregated findings and 18 source-linked samples. Product thumbnails load from Amazon's media host in the HTML; Excel uses `IMAGE()` links, which need a compatible Excel version and internet. The full private live report embeds actual images for offline viewing. These are dated page observations and a product hypothesis, not current demand or guaranteed sales. This repository excludes raw captured pages, browser profiles and downloaded product image files.
+The original local AI-glasses run (21–22 November 2026) collected 1,761 unique product records across nine sites and successfully read 1,005 of 1,760 site-ASIN detail targets. The analyst proposed a US everyday camera-glasses concept at USD 69.99. The public case now includes all 1,761 normalized product records, 1,020 detail attempts, 3,268 review evidence records, 17 ranking-source observations, 1,258 acquisition-log entries, nine-market analysis, 92 illustrated products in standalone HTML, and embedded main images for every product row in Excel. These are dated page observations and a product hypothesis, not current demand or guaranteed sales. The case excludes raw captured pages and browser profiles. Third-party product images are included only as research evidence; they are not covered by the repository's MIT code license.
 
 Live runs save HTML, Excel and JSON under a local `amazon-research-reports/<run-id>/` directory adjacent to `mcp/` by default. `completed` means bounded collection steps ended; inspect per-site status and stop reasons before using a report.
 

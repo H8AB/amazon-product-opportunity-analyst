@@ -31,6 +31,18 @@ def add_sheet(name, headers, rows, widths=None):
                 value="'"+value
             values.append(value)
         ws.append(values)
+    for j, header in enumerate(headers,1):
+        if header not in ('Product URL','Source page','Image URL','Review URL','Source URL','URL'):
+            continue
+        for i in range(2,ws.max_row+1):
+            cell=ws.cell(i,j)
+            value=cell.value
+            if not isinstance(value,str):
+                continue
+            u=urlparse(value)
+            if u.scheme=='https' and u.hostname and (u.hostname.startswith('www.amazon.') or u.hostname=='m.media-amazon.com'):
+                cell.hyperlink=value
+                cell.style='Hyperlink'
     ws.freeze_panes = 'A2'
     ws.auto_filter.ref = ws.dimensions
     for cell in ws[1]:

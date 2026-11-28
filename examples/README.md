@@ -1,6 +1,6 @@
 # AI-glasses worked case
 
-**[Open the live HTML report](https://h8ab.github.io/amazon-product-opportunity-analyst/)** · [Download the standalone report and workbook](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/v0.1.1) · [Preview](ai-glasses-case/preview.png)
+**[Open the live HTML report](https://h8ab.github.io/amazon-product-opportunity-analyst/)** · [Download standalone HTML](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/download/v0.1.1/ai-glasses-report.html) · [Download full Excel](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/download/v0.1.1/ai-glasses-data.xlsx) · [Preview](ai-glasses-case/preview.png)
 
 This English case is built from a real Amazon public-page study captured 21–22 November 2026 across US, CA, UK, DE, FR, IT, ES, JP and AU. The public data is normalized and strips raw page bodies and browser sessions. The HTML report opens directly in a browser, including offline after download; its 92 representative product images are embedded. The Excel workbook contains all 1,761 unique product rows with embedded main images, 1,020 detail attempts, 5,046 seller-claim bullets, 3,268 review evidence records, 17 ranking-source observations, 1,258 acquisition-log entries, and analysis sheets for opportunities, site signals, price bands, competition, search terms, feature claims, reviews, risks and decisions.
 

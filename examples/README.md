@@ -6,6 +6,8 @@ This English case is built from a real Amazon public-page study captured 21–22
 
 ## Example prompt
 
+The report includes four evidence charts: nine-site camera-glasses entry signals, US price-band distribution, US price versus review barriers, and low-star review themes. A four-step product-experience diagram connects the findings to the proposed capture-to-phone journey. All graphics are embedded and remain visible offline.
+
 > Analyze AI camera glasses across Amazon's nine supported marketplaces. Find one realistic product opportunity, include product images and an Excel sample table, and exclude profit modeling.
 
 Product Research leads because the requested output is a launch decision. Category Market Analysis supplies the six-layer reasoning structure: demand, search, competition, product upgrade, SKU and operating execution. The analyst separates camera glasses from audio-only and AR display products, checks each site's delivery location and currency, and links judgments to observed products. The report leads with the opportunity, target product and entry decision; the workbook holds the detailed evidence. Profit modeling is omitted without reallocating its score.

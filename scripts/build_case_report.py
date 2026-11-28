@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 from case_charts import build_charts
+from case_layout import readable_case
 
 source, manifest_path, destination = map(Path, sys.argv[1:4])
 a = json.loads(source.read_text())
@@ -113,5 +114,6 @@ nav{{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z
 </main><footer><div class="wrap"><b>Amazon Product Opportunity Analyst</b><p>Independent public-page research case. All findings are dated observations and analyst recommendations for a bounded sample. Amazon and product images belong to their respective owners.</p></div></footer>
 <script>function filter(){{const site=document.getElementById('site').value,q=document.getElementById('query').value.toLowerCase();let n=0;document.querySelectorAll('#sample-body tr').forEach(r=>{{const show=(!site||r.dataset.site===site)&&(!q||r.textContent.toLowerCase().includes(q));r.hidden=!show;if(show)n++}});document.getElementById('count').textContent=n+' products shown'}}document.getElementById('site').onchange=filter;document.getElementById('query').oninput=filter;filter()</script>
 </body></html>'''
+page=readable_case(page,a,manifest)
 destination.write_text(page)
 print(json.dumps({'report':str(destination),'bytes':len(page.encode()),'picturedSamples':len(samples)}))

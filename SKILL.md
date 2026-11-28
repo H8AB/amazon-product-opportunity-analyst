@@ -4,7 +4,7 @@ description: Analyze Amazon product and category opportunities from real marketp
 metadata:
   display_name: Amazon产品机会分析师
   display_name_en: Amazon Product Opportunity Analyst
-  version: 0.1.0
+  version: 0.1.1
   author: H8AB
 ---
 
@@ -23,6 +23,8 @@ Read [frameworks](references/frameworks.md) and honor an explicit user choice.
 Apply user exclusions throughout. For example, if the user excludes profit, omit profit sheets and calculators, leave that score unassessed and do not redistribute its weight.
 
 ## Research workflow
+
+Before creating or revising any report, read and apply [report reading and visual standard](references/report-experience.md). Treat its reading path, visual reasoning, evidence access and rendered acceptance as delivery requirements. A chart count alone does not satisfy the visual requirement.
 
 1. Identify the product/category, intended decision, marketplaces, target customer, requested depth, deliverables and exclusions. Infer routine defaults from context. State the selected path.
 2. Call `amazon_capabilities` first. Confirm site coverage, latest verification and tool limits. Use one isolated session per marketplace. Configure delivery location and verify actual currency before treating prices as comparable. Translate search intent into local-language keyword groups. Use only category or ranking URLs actually observed for that marketplace.

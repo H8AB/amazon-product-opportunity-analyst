@@ -50,3 +50,5 @@ Live runs save HTML, Excel and JSON under a local `amazon-research-reports/<run-
 ## Development
 
 Run `npm test` inside `mcp/` and `python3 scripts/check_package.py` at the repository root. Code is [MIT licensed](LICENSE). This independent community project is not affiliated with Amazon. Keep browser sessions, credentials, private business records and downloaded product images out of public repositories.
+
+Report design follows the [reading and visual standard](references/report-experience.md): a decision-led opening, visual evidence, an annotated product blueprint, a market sequence, and expandable source detail. The skill requires rendered desktop and phone acceptance before delivery.

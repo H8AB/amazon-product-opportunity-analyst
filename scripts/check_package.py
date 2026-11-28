@@ -28,7 +28,9 @@ assert len(analysis['seller']['rankComparison'])==17
 report=(case/'report.html').read_text()
 assert report.count('src="data:image/')>=90 and 'Six-layer seller analysis' in report
 assert 'Product evidence with main images' in report and 'Download full Excel' in report
-assert report.count('<svg ')==4 and 'The proposed product experience' in report
+assert report.count('<svg ')==5 and 'The proposed product experience' in report
+assert 'Product blueprint' in report and report.count('<details ')>=6
+assert (root/'references'/'report-experience.md').exists()
 assert (root/'index.html').read_bytes()==(case/'report.html').read_bytes()
 with ZipFile(case/'data.xlsx') as workbook:
     assert workbook.testzip() is None

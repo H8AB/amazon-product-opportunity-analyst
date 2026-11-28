@@ -1,0 +1,633 @@
+{
+  "topic": "AI Glasses: Nine-Market Product Opportunity (November 2026 snapshot)",
+  "captureStartedAt": "2026-11-21T15:16:52.438Z",
+  "captureFinishedAt": "2026-11-22T15:44:24.625Z",
+  "evidenceStatus": "observed_reduced_public_case",
+  "quality": {
+    "deduplicated": 1761,
+    "verifiedLocalPriceRecords": 1707
+  },
+  "marketSummaries": [
+    {
+      "market": "US",
+      "currency": "USD",
+      "rawCount": 294,
+      "uniqueCount": 145,
+      "eligiblePriced": 141,
+      "detailsSucceeded": 142,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "CA",
+      "currency": "CAD",
+      "rawCount": 348,
+      "uniqueCount": 222,
+      "eligiblePriced": 218,
+      "detailsSucceeded": 133,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "UK",
+      "currency": "GBP",
+      "rawCount": 208,
+      "uniqueCount": 125,
+      "eligiblePriced": 124,
+      "detailsSucceeded": 18,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "DE",
+      "currency": "EUR",
+      "rawCount": 246,
+      "uniqueCount": 127,
+      "eligiblePriced": 121,
+      "detailsSucceeded": 18,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "FR",
+      "currency": "EUR",
+      "rawCount": 336,
+      "uniqueCount": 221,
+      "eligiblePriced": 206,
+      "detailsSucceeded": 18,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "IT",
+      "currency": "EUR",
+      "rawCount": 336,
+      "uniqueCount": 259,
+      "eligiblePriced": 252,
+      "detailsSucceeded": 18,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "ES",
+      "currency": "EUR",
+      "rawCount": 300,
+      "uniqueCount": 223,
+      "eligiblePriced": 214,
+      "detailsSucceeded": 223,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "JP",
+      "currency": "JPY",
+      "rawCount": 348,
+      "uniqueCount": 227,
+      "eligiblePriced": 224,
+      "detailsSucceeded": 223,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    },
+    {
+      "market": "AU",
+      "currency": "AUD",
+      "rawCount": 336,
+      "uniqueCount": 212,
+      "eligiblePriced": 207,
+      "detailsSucceeded": 212,
+      "delivery": "verified",
+      "currencyStatus": "verified"
+    }
+  ],
+  "detailCompletion": [
+    {
+      "market": "US",
+      "target": 145,
+      "status": "partial",
+      "reason": null,
+      "attempted": 127
+    },
+    {
+      "market": "CA",
+      "target": 222,
+      "status": "blocked",
+      "reason": "challenge",
+      "attempted": 117
+    },
+    {
+      "market": "UK",
+      "target": 125,
+      "status": "blocked",
+      "reason": "challenge",
+      "attempted": 0
+    },
+    {
+      "market": "DE",
+      "target": 126,
+      "status": "blocked",
+      "reason": "challenge",
+      "attempted": 0
+    },
+    {
+      "market": "FR",
+      "target": 221,
+      "status": "blocked",
+      "reason": "challenge",
+      "attempted": 0
+    },
+    {
+      "market": "IT",
+      "target": 259,
+      "status": "blocked",
+      "reason": "challenge",
+      "attempted": 1
+    },
+    {
+      "market": "ES",
+      "target": 223,
+      "status": "completed",
+      "reason": null,
+      "attempted": 205
+    },
+    {
+      "market": "JP",
+      "target": 227,
+      "status": "partial",
+      "reason": null,
+      "attempted": 209
+    },
+    {
+      "market": "AU",
+      "target": 212,
+      "status": "completed",
+      "reason": null,
+      "attempted": 194
+    }
+  ],
+  "productResearch": {
+    "detailSuccess": 1005
+  },
+  "rows": [
+    {
+      "market": "US",
+      "asin": "B0HDSYBMLJ",
+      "title": "AI Smart Glasses with 8MP Camera, 1080P HD Video & Photo Capture, Bluetooth Connectivity, Real-time & Video Call Translation, Video stabilization, Dual-microphone Noise Reduction, Object Recognition",
+      "price": 52.99,
+      "currency": "USD",
+      "rating": 5,
+      "reviewCount": 1,
+      "purchaseRaw": "50+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:44.728Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HDSYBMLJ",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/714L29kIRSL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0H83KBM5R",
+      "title": "AI Glasses 8MP Camera 1080P Video Translator 3 Lenses 39g",
+      "price": 39.99,
+      "currency": "USD",
+      "rating": 3.8,
+      "reviewCount": 5,
+      "purchaseRaw": "50+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:34.794Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0H83KBM5R",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/718TaCWWYfL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HJCQXKP2",
+      "title": "AI Glasses with Camera Video Record Wearable Tech Sunglasses with Phone App",
+      "price": 44.99,
+      "currency": "USD",
+      "rating": 3.6,
+      "reviewCount": 8,
+      "purchaseRaw": "200+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:57.579Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HJCQXKP2",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/61TAN-27BJL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HMWMPGZ7",
+      "title": "Electrochromic AI Smart Glasses 8MP Camera 1080P EIS Video ChatGPT Support",
+      "price": 66.49,
+      "currency": "USD",
+      "rating": 5,
+      "reviewCount": 9,
+      "purchaseRaw": "50+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:38.119Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HMWMPGZ7",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/61-GwTsLMnL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0H5VCSRPK",
+      "title": "AI Smart Glasses with Camera,4K Video Recording Glasses (2 Lens)",
+      "price": 99.99,
+      "currency": "USD",
+      "rating": 2.7,
+      "reviewCount": 11,
+      "purchaseRaw": "300+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:31.685Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0H5VCSRPK",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/617yIY7-LrL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HGR8RL5L",
+      "title": "KPEP Ai Smart Glasses with 5MP Camera, HD Video Recording, Photo Taking",
+      "price": 39.99,
+      "currency": "USD",
+      "rating": 4.5,
+      "reviewCount": 14,
+      "purchaseRaw": "100+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:38.119Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HGR8RL5L",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/615gReVcA0L._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0H5C6W2FQ",
+      "title": "AI Smart Glasses with 8MP Camera,Bluetooth glasses for Women Men",
+      "price": 65.99,
+      "currency": "USD",
+      "rating": 4.1,
+      "reviewCount": 14,
+      "purchaseRaw": "300+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:41.378Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0H5C6W2FQ",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/61KZ94T3OUL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HJLVXBRF",
+      "title": "AI Smart Glasses with Camera for 4K Video Recordings & 8MP HD Photos",
+      "price": 94.99,
+      "currency": "USD",
+      "rating": 5,
+      "reviewCount": 20,
+      "purchaseRaw": "100+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:54:01.210Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HJLVXBRF",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/61uGRchtK0L._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0H8DSL7JJ",
+      "title": "Ai Smart Glasses with Camera and Bluetooth Audio,4K Video Recording",
+      "price": 68.98,
+      "currency": "USD",
+      "rating": 3.5,
+      "reviewCount": 23,
+      "purchaseRaw": "100+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:31.685Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0H8DSL7JJ",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/61z5VZxUMzL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HK3CQ96B",
+      "title": "AI Smart Glasses with Camera, 13MP Camera, 4K Video, Real-Time Translation",
+      "price": 99.99,
+      "currency": "USD",
+      "rating": 4.6,
+      "reviewCount": 25,
+      "purchaseRaw": "300+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:57.579Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HK3CQ96B",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71sXmHa9WrL._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HK3FLWL6",
+      "title": "AI Smart Glasses with Camera, 13MP Camera, 4K Video, Real-Time Translation",
+      "price": 66.49,
+      "currency": "USD",
+      "rating": 4.6,
+      "reviewCount": 25,
+      "purchaseRaw": "50+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:38.119Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HK3FLWL6",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71y5Ulzne5L._AC_UY218_.jpg"
+    },
+    {
+      "market": "US",
+      "asin": "B0HFC2ZX7D",
+      "title": "DPVR G6 AI Smart Glasses with Camera and Bluetooth, 8MP Camera Sunglasses",
+      "price": 59.99,
+      "currency": "USD",
+      "rating": 3.7,
+      "reviewCount": 28,
+      "purchaseRaw": "300+ bought in past month",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:53:47.991Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.com/dp/B0HFC2ZX7D",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71xQwG4iFEL._AC_UY218_.jpg"
+    },
+    {
+      "market": "JP",
+      "asin": "B0H6Z9XPRH",
+      "title": "Imspace スマートグラス 最新 3K HDカメラとスピーカー 800W手ぶれ補正カメラグラス 主観視点 動画/写真撮影 デュアルマイク",
+      "price": 10480,
+      "currency": "JPY",
+      "rating": 4.4,
+      "reviewCount": 162,
+      "purchaseRaw": "過去1か月で500点以上購入されました",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:47:56.491Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.co.jp/dp/B0H6Z9XPRH",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71+7pPiifgL._AC_UL320_.jpg"
+    },
+    {
+      "market": "JP",
+      "asin": "B0HHH8BCVF",
+      "title": "AI スマートグラス 最新 3K HDカメラとスピーカー 同時通訳 800W手ぶれ補正 主観視点 写真/動画撮影 メガネ型カメラ",
+      "price": 9999,
+      "currency": "JPY",
+      "rating": 4.2,
+      "reviewCount": 15,
+      "purchaseRaw": "過去1か月で100点以上購入されました",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:47:53.238Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.co.jp/dp/B0HHH8BCVF",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71xMKMnsHsL._AC_UL320_.jpg"
+    },
+    {
+      "market": "JP",
+      "asin": "B0HM6W89PL",
+      "title": "Mingtawnスマートグラス 最新 4K HD 800W画素aiメガネ 手ぶれ補正 スマートグラス カメラ Wifi転送 ススマートグラス 録画",
+      "price": 9499,
+      "currency": "JPY",
+      "rating": 4.9,
+      "reviewCount": 33,
+      "purchaseRaw": "過去1か月で100点以上購入されました",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:47:53.238Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.co.jp/dp/B0HM6W89PL",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71dqfR4e2fL._AC_UL320_.jpg"
+    },
+    {
+      "market": "JP",
+      "asin": "B0HNBW62Q7",
+      "title": "Mingtawnスマートグラス 最新 4K HD 800W画素aiメガネ 手ぶれ補正 スマートグラス カメラ Wifi転送 ススマートグラス 録画",
+      "price": 10069,
+      "currency": "JPY",
+      "rating": 4.2,
+      "reviewCount": 73,
+      "purchaseRaw": "過去1か月で50点以上購入されました",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:47:53.238Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.co.jp/dp/B0HNBW62Q7",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71a7Xm3imsL._AC_UL320_.jpg"
+    },
+    {
+      "market": "JP",
+      "asin": "B0HM6CVH8T",
+      "title": "Mingtawnスマートグラス 最新 HD 800W画素aiメガネ 手ぶれ補正 スマートグラス カメラ Wifi転送 ススマートグラス 録画",
+      "price": 9879,
+      "currency": "JPY",
+      "rating": 4.2,
+      "reviewCount": 73,
+      "purchaseRaw": "過去1か月で200点以上購入されました",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:47:56.491Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.co.jp/dp/B0HM6CVH8T",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/71-j2L3b2FL._AC_UL320_.jpg"
+    },
+    {
+      "market": "JP",
+      "asin": "B0H6LCMDFC",
+      "title": "EGQINR AIスマートグラス ブルーライトカットレンズ 1080Pカメラ 137言語翻訳 BT5.4通話 IP65防水 iOS/Android対応",
+      "price": 29792,
+      "currency": "JPY",
+      "rating": 4.3,
+      "reviewCount": 29,
+      "purchaseRaw": "298ポイント(1%)￥26,792で購入可能 ￥3,000オフクーポンが適用されました￥26,792で購入可能 クーポンあり",
+      "detailStatus": "ok",
+      "capturedAt": "2026-11-22T04:47:53.238Z",
+      "cluster": "Camera smart glasses",
+      "url": "https://www.amazon.co.jp/dp/B0H6LCMDFC",
+      "artifactId": null,
+      "imageUrl": "https://m.media-amazon.com/images/I/61mTUiAnYiL._AC_UL320_.jpg"
+    }
+  ],
+  "details": [],
+  "audit": [],
+  "seller": {
+    "marketCandidates": [
+      {
+        "market": "US",
+        "sample": 67,
+        "low": 42,
+        "signal": 20,
+        "currency": "USD",
+        "price": {
+          "median": 66.99
+        }
+      },
+      {
+        "market": "UK",
+        "sample": 67,
+        "low": 53,
+        "signal": 6,
+        "currency": "GBP",
+        "price": {
+          "median": 61.16
+        }
+      },
+      {
+        "market": "JP",
+        "sample": 103,
+        "low": 68,
+        "signal": 4,
+        "currency": "JPY",
+        "price": {
+          "median": 9879
+        }
+      },
+      {
+        "market": "CA",
+        "sample": 104,
+        "low": 71,
+        "signal": 3,
+        "currency": "CAD",
+        "price": {
+          "median": 107.47999999999999
+        }
+      },
+      {
+        "market": "FR",
+        "sample": 85,
+        "low": 70,
+        "signal": 2,
+        "currency": "EUR",
+        "price": {
+          "median": 80.44
+        }
+      },
+      {
+        "market": "ES",
+        "sample": 89,
+        "low": 71,
+        "signal": 2,
+        "currency": "EUR",
+        "price": {
+          "median": 79.9
+        }
+      },
+      {
+        "market": "DE",
+        "sample": 50,
+        "low": 35,
+        "signal": 1,
+        "currency": "EUR",
+        "price": {
+          "median": 89.99
+        }
+      },
+      {
+        "market": "AU",
+        "sample": 104,
+        "low": 56,
+        "signal": 1,
+        "currency": "AUD",
+        "price": {
+          "median": 94.24
+        }
+      },
+      {
+        "market": "IT",
+        "sample": 101,
+        "low": 74,
+        "signal": 1,
+        "currency": "EUR",
+        "price": {
+          "median": 79.99
+        }
+      }
+    ],
+    "conclusions": [
+      {
+        "module": "Lead opportunity",
+        "judgment": "Prioritize one US everyday recording concept, with a planning price of USD 69.99.",
+        "evidence": "67 comparable US camera-glasses products; 39 show a visible monthly purchase label; local median USD 66.99."
+      },
+      {
+        "module": "Entry window",
+        "judgment": "Differentiate the recording-to-phone-export experience.",
+        "evidence": "42 US camera-glasses products have fewer than 50 reviews; 20 of those show a purchase label. Review count is not product age."
+      },
+      {
+        "module": "Market sequence",
+        "judgment": "Use the UK for an English-language extension and Japan for a separate localized version; treat AR display as a different product line.",
+        "evidence": "Site-specific price, review and product-type samples are separated; see the full local report for detailed source records."
+      }
+    ],
+    "definition": [
+      {
+        "module": "Buyer job",
+        "definition": "Hands-free everyday recording, followed by a straightforward phone export.",
+        "reason": "Seller-page claims and review themes highlight the value of a consistent recording and transfer journey."
+      },
+      {
+        "module": "Product planning",
+        "definition": "One main SKU at a proposed USD 69.99. Consider 8MP stills and 1080p video as development targets, with a physical recording button and visible indicator.",
+        "reason": "These are planning targets based on observed competing claims, not a verified specification of a new product."
+      },
+      {
+        "module": "Upgrade path",
+        "definition": "Consider storage, interchangeable lenses and accessories only after the primary experience works.",
+        "reason": "Visible, understandable differentiation is preferable to a broad first launch."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Recording privacy and claims",
+        "level": "High",
+        "evidence": "A camera is central to the product proposition.",
+        "mitigation": "Use a visible recording indicator and accurate product explanations."
+      },
+      {
+        "risk": "App and transfer experience",
+        "level": "High",
+        "evidence": "Review themes mention export and application issues.",
+        "mitigation": "Test capture-to-export flow and phone compatibility."
+      },
+      {
+        "risk": "Brand and IP terms",
+        "level": "High",
+        "evidence": "Brand-word eyewear is present in search results.",
+        "mitigation": "Review original brand terms, design and listing copy before launch."
+      }
+    ],
+    "gates": [
+      {
+        "gate": "Project direction",
+        "decision": "GO for a product concept and sample testing; no automatic inventory commitment.",
+        "basis": "The observed middle-price and low-review signal suggests a testable entry route."
+      },
+      {
+        "gate": "Expand",
+        "decision": "Expand after recording, app transfer, claims and support are demonstrated.",
+        "basis": "This report observes competitor pages, not the performance of an owned prototype."
+      },
+      {
+        "gate": "Stop",
+        "decision": "Stop or revise if core recording/export fails or product claims cannot be supported.",
+        "basis": "The proposed differentiation depends on reliable execution."
+      }
+    ],
+    "opportunities": [],
+    "competition": [],
+    "keywordRows": [],
+    "reviewInsights": {
+      "summary": []
+    }
+  }
+}

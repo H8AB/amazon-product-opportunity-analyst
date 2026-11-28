@@ -1,0 +1,7 @@
+# MCP setup and evidence contract
+
+The bundled server in `mcp/` exposes 22 MCP tools over stdio. It uses one persistent Chrome profile per marketplace (US, CA, UK, DE, FR, IT, ES, JP, AU) and a local-only HTTP process for long-running work. Run `npm ci` and `python3 -m pip install -r requirements.txt` inside `mcp/`; use Node.js 22+, Python 3.9+ and installed Google Chrome. Set `AMAZON_CHROME_PATH` if Chrome is not on Playwright's default channel. Data defaults to `mcp/var/`, which must remain private.
+
+Start with `amazon_capabilities`, then `amazon_configure_market` / `amazon_validate_market`. `amazon_research_start` accepts a topic, 1–9 market entries, `maxPages` (1–20), `detailLimit`, `detailMode` (`sampled` or `all`), optional review depth and report settings. `amazon_research_status` and `amazon_research_resume` manage the persisted run. `amazon_research_report` regenerates HTML, Excel and JSON from saved data. `amazon_read_records` and `amazon_read_artifact` expose full source evidence and continuation offsets; truncated MCP previews are never complete data.
+
+Data boundaries: collection is based on public pages, not Amazon's official sales API. A page's currency and delivery location are checked independently of its domain. Local prices require compatible context. Search results, rankings, offers and reviews can be incomplete or gated. Preserve failed statuses and original records. Do not publish browser profiles, cookies, login data, raw captured pages or live product images in the source repository.

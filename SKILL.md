@@ -24,7 +24,7 @@ Apply user exclusions throughout. For example, if the user excludes profit, omit
 
 ## Research workflow
 
-Before creating or revising any report, read and apply [report reading and visual standard](references/report-experience.md). Treat its reading path, visual reasoning, evidence access and rendered acceptance as delivery requirements. A chart count alone does not satisfy the visual requirement.
+Before creating or revising any report, read and apply [report reading and visual standard](references/report-experience.md). Treat its reading path, visual reasoning, Excel decision-workbook design, evidence access and rendered acceptance as delivery requirements. A chart count alone does not satisfy the visual requirement.
 
 1. Identify the product/category, intended decision, marketplaces, target customer, requested depth, deliverables and exclusions. Infer routine defaults from context. State the selected path.
 2. Call `amazon_capabilities` first. Confirm site coverage, latest verification and tool limits. Use one isolated session per marketplace. Configure delivery location and verify actual currency before treating prices as comparable. Translate search intent into local-language keyword groups. Use only category or ranking URLs actually observed for that marketplace.

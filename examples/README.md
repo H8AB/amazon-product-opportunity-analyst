@@ -17,3 +17,15 @@ Product Research leads because the requested output is a launch decision. Catego
 The run yielded 1,761 unique product records and 1,005 successful details out of 1,760 site-ASIN detail targets. The US camera-glasses sample numbered 67; 39 had a visible monthly purchase label and 42 had fewer than 50 reviews. Of those low-review listings, 20 had a purchase label. The analyst proposed a USD 69.99 everyday camera-glasses concept centered on recording and phone export. These are dated page observations and a product hypothesis, not current demand or guaranteed sales.
 
 Third-party product images are included as research evidence and are not part of the MIT code license. Source links and observation dates are retained in the workbook. Raw page captures and browser profiles stay out of the repository.
+
+## Excel workbook reading guide
+
+Start with **Decision dashboard**, which has four editable charts linked to worksheet data and navigation to the other sheets. The 23-sheet workbook restores the original seven-factor **Opportunity score** and adds **SKU and entry plan**. Read conclusions and product decisions first, then use the complete sample and evidence sheets for filtering and source checks. Product samples contain 34 fields and 1,761 embedded main images; detail attempts contain 15 fields. Headers, row heights, filters, frozen panes, number/date formats and source links are designed for daily research use.
+
+The score is a partial assessment: 32.25 weighted points over 45 assessed weight. Yellow cells are editable analyst scores with rules and evidence alongside them. Missing dimensions stay unassessed and profit is excluded; this is not a score out of 100 or a guaranteed launch outcome.
+
+![Excel decision dashboard](ai-glasses-case/workbook-preview.png)
+
+## Rebuilding this published case
+
+The portable MCP exporter produces draft tables. This published case additionally uses `scripts/design_case_workbook.mjs` with the host-provided `@oai/artifact-tool` and `sharp` runtime for workbook authoring and visual checks. Set `ARTIFACT_WORKSPACE` to the host workspace that resolves those packages and optionally `ARTIFACT_NODE` to that runtime's Node executable. Run `python scripts/build_case.py <private-snapshot-analysis.json>` with openpyxl and Pillow installed. The private snapshot must include its adjacent `assets/sample-images.json`; it is not published. The build refuses to overwrite the designed case with the generic draft when the authoring runtime is absent. Other agent hosts should use their available spreadsheet authoring tools and follow the same delivery standard.

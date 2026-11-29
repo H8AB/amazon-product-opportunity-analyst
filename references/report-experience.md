@@ -1,6 +1,6 @@
 # Seller report reading and visual standard
 
-Read this before planning or rendering HTML opportunity reports. Apply it to Product Research, Category Analysis and blended reports, while honoring the user's scope and exclusions.
+Read this before planning or rendering HTML opportunity reports or Excel workbooks. Apply it to Product Research, Category Analysis and blended reports, while honoring the user's scope and exclusions.
 
 ## Reading path
 
@@ -25,3 +25,13 @@ Review rendered desktop and phone views at normal zoom. Check that a reader can 
 Standalone HTML must retain its charts and key product images offline. Provide a direct online preview and an explicit downloadable HTML file when publishing. Embed workbook product images when portability is required; unsupported IMAGE formulas are not a substitute. Verify the actual uploaded files and latest page deployment, not only HTTP status or an existing test suite.
 
 The AI-glasses example demonstrates this standard; adapt chart choice, category terminology and product diagrams to each new study. The report is not complete simply because a fixed renderer executed successfully.
+
+## Excel as a decision workbook
+
+Preserve the selected framework's analysis modules when publishing or translating a workbook. A public export must not silently reduce a designed study to plain data tables. Respect exclusions, such as omitting profit modeling. Put a decision dashboard and reading/navigation path first, followed by conclusions, opportunity ranking, target product, SKU/entry strategy, supported opportunity scoring, risks and Go/No-Go. Keep complete samples and evidence sheets after the analysis. Adapt modules to the user's actual decision; avoid empty placeholders.
+
+Use a consistent hierarchy: sheet title, scope/date, distinct column headers and readable data. Choose sensible widths, wrapped text and fitted row heights; freeze headers and identifying columns, enable filters, and format counts, percentages, local prices and sortable dates correctly. Keep local currency beside prices. Use subtle banding and restrained color to distinguish inputs and calculated outputs. Source links should be clickable. Embed proportionally sized product main images in sample rows for portable delivery.
+
+Build decision-relevant charts from worksheet ranges so they remain editable in Excel. Use formulas for derived metrics and adjustable scores, with clearly marked inputs, evidence and scoring rules. Missing scores remain unassessed; excluded weights are not redistributed or treated as zero-performance scores. A partial score must show its assessed weight and must not use a full-score entry threshold.
+
+Reconcile exported sample, detail, review, claim and source counts with the analysis JSON. Preserve available seller, shipping, badge, BSR, feature, capture-time and provenance fields in appropriate evidence sheets. Compare the result with the original skill workbook/schema before delivery, explaining intentional omissions. Render and inspect every sheet's relevant area, including long-text rows, sample images, charts and score totals; check formulas, filters, navigation and date displays. Validate the actual published download against the approved file. A successful generic export is a draft until these requirements pass.

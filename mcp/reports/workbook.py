@@ -12,6 +12,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 source, destination = map(Path, sys.argv[1:3])
+tables_only = '--tables-only' in sys.argv[3:]
+table_values = []
 a = json.loads(source.read_text())
 try:
     manifest = json.loads((source.parent / 'assets' / 'sample-images.json').read_text())
@@ -21,6 +23,9 @@ wb = Workbook()
 wb.remove(wb.active)
 
 def add_sheet(name, headers, rows, widths=None):
+    table_values.append({"name": name, "rows": [headers, *rows]})
+    if tables_only:
+        return None
     ws = wb.create_sheet(name)
     ws.append(headers)
     for row in rows:
@@ -103,7 +108,7 @@ sample = add_sheet('Product samples',['Site','ASIN','Image','Title','Type','Sear
     [[r.get('market'),r.get('asin'),None,r.get('title'),r.get('cluster'),r.get('keyword'),r.get('pageNumber'),r.get('indexInPage'),r.get('price'),r.get('priceRaw'),r.get('currency'),r.get('contextEligible'),r.get('rating'),r.get('reviewCount'),r.get('purchaseRaw'),r.get('purchaseLowerBound'),r.get('coupon'),r.get('sponsored'),r.get('brand'),r.get('availability'),r.get('detailStatus'),r.get('capturedAt'),r.get('url'),r.get('sourceUrl'),r.get('imageUrl'),r.get('artifactId')] for r in rows],
     [12,19,18,85,42,42,12,12,15,18,15,17,14,17,37,23,30,16,30,25,20,30,60,70,70,42])
 sample_count = 0
-for i, r in enumerate(rows, 2):
+for i, r in enumerate([] if tables_only else rows, 2):
     image_id = (manifest.get('samples') or [])[i-2] if i-2 < len(manifest.get('samples') or []) else manifest.get('products',{}).get(f"{r.get('market')}:{r.get('asin')}")
     item = manifest.get('images',{}).get(image_id)
     if item:
@@ -150,5 +155,9 @@ add_sheet('Method',['Item','Definition'],[
     ['Images','Captured main images are embedded where available; image URLs are also retained in Product samples.'],
 ], [30,120])
 destination.parent.mkdir(parents=True,exist_ok=True)
+if tables_only:
+    destination.write_text(json.dumps(table_values, ensure_ascii=False))
+    print(json.dumps({"tables": len(table_values), "output": str(destination)}))
+    sys.exit(0)
 wb.save(destination)
 print(json.dumps({'xlsx':str(destination),'sheets':len(wb.sheetnames),'sampleImages':sample_count,'records':len(rows),'bulletRows':len(bullet_rows)}))

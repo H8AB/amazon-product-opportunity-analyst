@@ -4,6 +4,7 @@
 The public JSON contains normalized observations, not raw page bodies or sessions.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -11,6 +12,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parents[1]
+if not os.environ.get('ARTIFACT_WORKSPACE'):
+    raise SystemExit('Set ARTIFACT_WORKSPACE to the host-provided artifact-tool workspace before rebuilding this designed case workbook. See examples/README.md.')
 PRIVATE = Path(sys.argv[1]).resolve()
 RAW = json.loads(PRIVATE.read_text())
 OUT = ROOT / 'examples' / 'ai-glasses-case'
@@ -179,7 +182,12 @@ assets=OUT/'assets'
 assets.mkdir(exist_ok=True)
 try:
     shutil.copyfile(PRIVATE.parent/'assets'/'sample-images.json',assets/'sample-images.json')
-    subprocess.run([sys.executable,str(ROOT/'mcp'/'reports'/'workbook.py'),str(OUT/'analysis.json'),str(OUT/'data.xlsx')],check=True)
+    build = ROOT/'dist'/'case-build'
+    build.mkdir(parents=True, exist_ok=True)
+    tables = build/'tables.json'
+    subprocess.run([sys.executable,str(ROOT/'mcp'/'reports'/'workbook.py'),str(OUT/'analysis.json'),str(tables),'--tables-only'],check=True)
+    subprocess.run([os.environ.get('ARTIFACT_NODE','node'),str(ROOT/'scripts'/'design_case_workbook.mjs'),str(OUT/'analysis.json'),str(tables),str(assets/'sample-images.json'),str(build/'data.xlsx')],check=True)
+    shutil.copyfile(build/'data.xlsx', OUT/'data.xlsx')
     subprocess.run([sys.executable,str(ROOT/'scripts'/'build_case_report.py'),str(OUT/'analysis.json'),str(assets/'sample-images.json'),str(OUT/'report.html')],check=True)
 finally:
     shutil.rmtree(assets)

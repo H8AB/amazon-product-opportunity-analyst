@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from zipfile import ZipFile
+import xml.etree.ElementTree as ET
 
 root=Path(__file__).resolve().parents[1]
 for name in ['SKILL.md','README.md','LICENSE','mcp/package.json','mcp/src/mcp.mjs','mcp/src/public-report.mjs','mcp/reports/workbook.py']:
@@ -36,6 +37,21 @@ with ZipFile(case/'data.xlsx') as workbook:
     assert workbook.testzip() is None
     media=[n for n in workbook.namelist() if n.startswith('xl/media/')]
     assert len(media)==1761, f'Embedded images missing: {len(media)}'
+    charts=[n for n in workbook.namelist() if re.fullmatch(r'xl/(?:drawings/)?charts/chart\d+\.xml',n)]
+    tables=[n for n in workbook.namelist() if re.fullmatch(r'xl/tables/table\d+\.xml',n)]
+    assert len(charts)==4 and len(tables)==22, 'Designed workbook charts/tables missing'
+    ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+    sheets=ET.fromstring(workbook.read('xl/workbook.xml')).findall('s:sheets/s:sheet',ns)
+    names=[sheet.attrib['name'] for sheet in sheets]
+    assert len(names)==23 and names[0]=='Decision dashboard'
+    assert 'Opportunity score' in names and 'SKU and entry plan' in names
+    expected={'Product samples':1761,'Detail fields':1020,'Bullet evidence':5046,'Review evidence':3268,'Acquisition log':1258,'Rank sources':17}
+    for sheet_name,count in expected.items():
+        index=names.index(sheet_name)+1
+        xml=ET.fromstring(workbook.read(f'xl/worksheets/sheet{index}.xml'))
+        data_rows=xml.findall('s:sheetData/s:row',ns)
+        assert max(int(row.attrib['r']) for row in data_rows)==count+7, sheet_name
+        assert xml.find('s:sheetViews/s:sheetView/s:pane',ns) is not None, sheet_name
     xml_names=[n for n in workbook.namelist() if n.endswith('.xml')]
     for name in xml_names:
         data=workbook.read(name)

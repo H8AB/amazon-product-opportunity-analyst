@@ -2,7 +2,17 @@
 
 **Amazon产品机会分析师** turns a seller's question into a sourced Amazon product or category opportunity study. The agent selects **Product Research** for product-launch decisions, **Category Market Analysis** for category/search/operating strategy, or blends both. The included local MCP collects public Amazon pages; the host agent reviews evidence and writes the decision.
 
-English is the default for this public skill, guide, baseline HTML and workbook. The original local Chinese AI-glasses study is the [worked case](examples/README.md), not a general prediction model. **[Open the AI-glasses report](https://h8ab.github.io/amazon-product-opportunity-analyst/)** · [Download standalone HTML](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/download/v0.1.1/ai-glasses-report.html) · [Download full Excel](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/download/v0.1.1/ai-glasses-data.xlsx) · [Report preview](examples/ai-glasses-case/preview.png). Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
+English is the default for the skill, guide, report and workbook. Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
+
+## Open the AI glasses study offline
+
+**Hold the US launch and test the recording workflow.** In the November 2026 sample, monthly labels appeared on 20 of 42 listings below 50 ratings or reviews, compared with 19 of 25 in the higher-count group. That difference challenges an easy-entry thesis. It cannot establish sales.
+
+1. On the [report.html file page](examples/ai-glasses-case/report.html), choose **Download raw file**. GitHub may show the HTML source.
+2. Download [data.xlsx](examples/ai-glasses-case/data.xlsx) the same way. Keep both names and save the files together.
+3. Open the downloaded HTML locally. Expand coverage and source checks for the limits. Use **Excel workbook** or open the adjacent file to inspect the formulas.
+
+No installation or live connection is needed to read these two files. The [illustrated guide and calculations](examples/README.md) explain the aggregate inputs. This public edition uses original diagrams and summaries. Detailed private research workbooks can contain additional evidence when permitted.
 
 ## Capabilities
 
@@ -37,18 +47,18 @@ The agent should configure and validate each marketplace, start a bounded run, i
 | --- | --- | --- |
 | Codex | Copy `SKILL.md`, `references/` and `examples/` into `~/.codex/skills/amazon-product-opportunity-analyst/` or a project skill folder. | Register `amazon_local` as local stdio MCP. |
 | Claude Code | Copy the same files to `.claude/skills/amazon-product-opportunity-analyst/` or `~/.claude/skills/`. | Register the same local stdio MCP. |
-| WorkBuddy | [Download the latest skill ZIP](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/v0.1.1) or run `python3 scripts/package_skill.py`, then import it in Skills → Add Skill → Upload Skill. | Add and enable a local stdio MCP connector for the workspace. |
+| WorkBuddy | From the repository, run `python3 scripts/package_skill.py`, then import it in Skills → Add Skill → Upload Skill. | Add and enable a local stdio MCP connector for the workspace. |
 
 Start a new agent session after setup. Skill upload alone does not install the MCP runtime. [Exact config shape and verification](docs/INSTALL.md). Host setup references: [Codex](https://developers.openai.com/plugins/concepts/skills), [Claude Code](https://code.claude.com/docs/en/skills), [WorkBuddy](https://open.workbuddy.cn/en/docs/skill).
 
 ## Evidence and example
 
-The original local AI-glasses run (21–22 November 2026) collected 1,761 unique product records across nine sites and successfully read 1,005 of 1,760 site-ASIN detail targets. The analyst proposed a US everyday camera-glasses concept at USD 69.99. The public case now includes all 1,761 normalized product records, 1,020 detail attempts, 3,268 review evidence records, 17 ranking-source observations, 1,258 acquisition-log entries, nine-market analysis, 92 illustrated products in standalone HTML, and embedded main images for every product row in Excel. These are dated page observations and a product hypothesis, not current demand or guaranteed sales. The case excludes raw captured pages and browser profiles. Third-party product images are included only as research evidence; they are not covered by the repository's MIT code license.
+The study covers 21–22 November 2026 UTC. One later identity check on 20 December 2026 did not establish a historical price. The [aggregate inputs](examples/ai-glasses-case/analysis.json) support recalculating ratios, differences and overlap. Listing-level records, seller text, third-party images, customer records and logs are excluded. Earlier release assets predate this public edition.
 
-Live runs save HTML, Excel and JSON under a local `amazon-research-reports/<run-id>/` directory adjacent to `mcp/` by default. `completed` means bounded collection steps ended; inspect per-site status and stop reasons before using a report.
+Local runs may produce sensitive evidence. Keep full research folders private. A completed collection run says nothing about product performance or permission to redistribute its contents.
 
 ## Development
 
-Run `npm test` inside `mcp/` and `python3 scripts/check_package.py` at the repository root. Code is [MIT licensed](LICENSE). This independent community project is not affiliated with Amazon. Keep browser sessions, credentials, private business records and downloaded product images out of public repositories.
+Run `python3 -B scripts/check_package.py` from the repository root for the public case checks. The MCP tests run separately under `mcp/`. To regenerate both HTML entries from the reviewed aggregate file, run `python3 -B scripts/build_case.py --html-only`. Full workbook authoring also requires an existing Node environment with `@oai/artifact-tool` available to the builder. Readers do not need these tools.
 
-Report design follows the [reading and visual standard](references/report-experience.md): a decision-led opening, visual evidence, an annotated product blueprint, a market sequence, and expandable source detail. The skill requires rendered desktop and phone acceptance before delivery.
+Code is [MIT licensed](LICENSE). This independent community project is not affiliated with Amazon. See the [report design standard](references/report-experience.md) for full local research reports. For public distribution, use only material you are entitled to share.

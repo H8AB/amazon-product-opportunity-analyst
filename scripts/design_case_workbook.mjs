@@ -1,160 +1,137 @@
-// Case workbook authoring with the host-provided @oai/artifact-tool runtime.
-// Arguments: analysis.json, table-values.json, image-manifest.json, output.xlsx
+// Public study. Only the pinned aggregate file may enter this workbook.
+import {Workbook,SpreadsheetFile} from '@oai/artifact-tool';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {createRequire} from 'node:module';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
-const require=createRequire(path.resolve(process.env.ARTIFACT_WORKSPACE||'.','package.json'));
-const {Workbook,SpreadsheetFile}=await import(require.resolve('@oai/artifact-tool'));
-const sharp=(await import(require.resolve('sharp'))).default;
-const [analysisPath,tablesPath,imagesPath,out]=process.argv.slice(2);
-const a=JSON.parse(await fs.readFile(analysisPath,'utf8'));
-const tables=JSON.parse(await fs.readFile(tablesPath,'utf8'));
-const manifest=JSON.parse(await fs.readFile(imagesPath,'utf8'));
+
+const folder=fileURLToPath(new URL('../examples/ai-glasses-case/',import.meta.url));
+const source=(await fs.readFile(path.join(folder,'analysis.json'),'utf8')).replaceAll('\r\n','\n');
+assert.equal(createHash('sha256').update(source).digest('hex'),'7ce3004480010675c40145e1469e43adf037d61b1e1ed5f604e27c535e7f4507');
+const a=JSON.parse(source),u=a.US;
 const wb=Workbook.create();
-const C={ink:'#233C48',deep:'#173F50',teal:'#087F86',pale:'#EDF5F4',white:'#FFFFFF',muted:'#637B85',gold:'#FFF1D7'};
-const outputDir=path.dirname(out),qa=path.join(outputDir,'workbook-qa');await fs.mkdir(qa,{recursive:true});
-const sheets={},specs={};
-const order=['Decision dashboard','Conclusions','Opportunities','Product definition','SKU and entry plan','Opportunity score','Go No-Go','Risks','Overview','Market signals','Competition','Price bands','Search terms','Feature claims','Review themes','Demand and barriers','Product samples','Detail fields','Bullet evidence','Review evidence','Rank sources','Acquisition log','Method'];
-for(const n of order)sheets[n]=wb.worksheets.add(n);
-const col=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
-const safe=v=>typeof v==='string'&&/^[=+@-]/.test(v)?"'"+v:v??null;
-const plain=v=>Array.isArray(v)?v.map(plain).join(' | '):v&&typeof v==='object'?JSON.stringify(v):v??null;
-const narrative=new Set(['Conclusions','Product definition','Risks','Go No-Go','Method','Opportunities','SKU and entry plan','Opportunity score']);
-const subtitle={
- 'Conclusions':'Seven decision modules · observed evidence and analyst judgment',
- 'Opportunities':'Prioritized product opportunities · planning prices are recommendations',
- 'Product definition':'Core product, buyer job, feature requirements and upgrade direction',
- 'Overview':'Nine-site capture coverage · prices remain in local currency',
- 'Market signals':'Camera-glasses entry signals · comparable local context only',
- 'Competition':'Product clusters, local price quartiles and cumulative review barriers',
- 'Price bands':'Within-site distribution · excludes accessories and unclassified products',
- 'Search terms':'Observed search pools and overlap · not search volume',
- 'Feature claims':'Claims in seller listings · not independently tested performance',
- 'Review themes':'Topic mentions among 714 low-star reviews · not defect rates',
- 'Review evidence':'3,268 unique review evidence records · source links retained',
- 'Rank sources':'Observed ranking routes and coverage · not complete category sales',
- 'Product samples':'All 1,761 product records · embedded main images · sources in right-hand columns',
- 'Detail fields':'All 1,020 detail attempts · full bullets are expanded on Bullet evidence',
- 'Bullet evidence':'One captured seller claim per row · complete evidence preserved',
- 'Acquisition log':'All 1,258 capture events · status and original source identity',
- 'Demand and barriers':'US camera-glasses purchase-signal examples · not an official bestseller list',
-};
-function width(header,name){
- if(['Site','Marketplace','Currency','Page','Position','Rank','Priority','Rating','Low star'].includes(header))return 12;
- if(/ASIN|Review ID/.test(header))return 20;
- if(header==='Image')return 19;
- if(/URL|Source page|artifact|Artifact/.test(header))return 42;
- if(/Judgment|Definition|Business reason|Evidence|Basis|Action|Gap|Seller claim|Bullets|Read this|Interpretation/.test(header))return narrative.has(name)?58:65;
- if(/Title|title/.test(header))return 57;
- if(/type|Type|Feature|Theme|Keyword|keyword|Module|Opportunity|Risk|Gate/.test(header))return 30;
- if(/Date|UTC|date|Captured/.test(header))return 25;
- if(/Price raw|Purchase label|Suggested price|Scope|Status|Decision|Status|Delivery/.test(header))return 32;
- return 20;
+const navy='#133746', ink='#1A3744',teal='#08776E',light='#E7F4F0', muted='#415E6D',
+ blue='#185EAA',gold='#FEEDCF',white='#FFFFFF';
+const money='"$"#,##0.00', pct='0.0%',num='#,##0';
+const font=(color=ink,size=11,bold=false)=>({name:'Arial',color,size,bold});
+function strip(s,row,value,fill=light,color=ink,size=11,height=30,bold=false){
+ const ref='A'+row+':F'+row;
+ s.mergeCells(ref);
+ s.getRange('A'+row).values=[[value]];
+ s.getRange(ref).format={fill,font:font(color,size,bold),wrapText:true,verticalAlignment:'center',rowHeight:height};
 }
-function table(name,headers,rows){
- const s=sheets[name],end=col(headers.length-1),last=rows.length+7;const widths=headers.map(h=>width(h,name));
- s.showGridLines=false;s.tabColor=narrative.has(name)?C.teal:C.muted;
- const all=s.getRange(`A1:${end}${Math.max(last,10)}`);all.format.font={name:'Arial',size:11,color:C.ink};all.format.verticalAlignment='center';
- s.mergeCells(`A2:${col(Math.min(headers.length-1,7))}2`);s.getRange('A2').values=[[name]];s.getRange('A2').format.font={name:'Arial',size:16,bold:true,color:C.deep};s.getRange('A2').format.rowHeight=30;
- s.mergeCells(`A3:${col(Math.min(headers.length-1,7))}4`);s.getRange('A3').values=[[subtitle[name]||'AI-glasses study · 21–22 November 2026 · English research workbook']];s.getRange('A3').format.font={name:'Arial',size:10,color:C.muted};s.getRange(`A3:${col(Math.min(headers.length-1,7))}4`).format.wrapText=true;
- s.getRange(`A7:${end}7`).values=[headers];s.getRange(`A7:${end}7`).format={fill:C.deep,font:{name:'Arial',size:11,bold:true,color:C.white},wrapText:true,rowHeight:44};
- if(rows.length)s.getRange(`A8:${end}${last}`).values=rows.map(r=>r.map(x=>safe(plain(x))));
- const data=s.getRange(`A8:${end}${Math.max(last,8)}`);data.format.wrapText=true;data.format.rowHeight=34;
- for(let j=0;j<headers.length;j++)s.getRange(`${col(j)}1:${col(j)}${last}`).format.columnWidth=widths[j];
- if(rows.length){const t=s.tables.add(`A7:${end}${last}`,true,'T'+name.replace(/[^A-Za-z]/g,''));t.style='TableStyleLight1';t.showBandedRows=true;t.showFilterButton=true;}
- rows.forEach((row,i)=>{let lines=Math.max(...row.map((x,j)=>String(plain(x)??'').split('\n').reduce((n,t)=>n+Math.max(1,Math.ceil(t.length/Math.max(10,widths[j]-2))),0)));const r=s.getRange(`A${i+8}:${end}${i+8}`);r.format.rowHeight=name==='Product samples'?90:Math.min(300,Math.max(34,lines*14+12));r.format.fill=i%2?C.white:C.pale;});
- s.freezePanes.freezeRows(7);if(headers.length>7)s.freezePanes.freezeColumns(2);
- headers.forEach((h,j)=>{
-  const r=s.getRange(`${col(j)}8:${col(j)}${Math.max(last,8)}`);
-  if(['Product URL','Review URL','Source URL','URL','Source page'].includes(h)){
-   r.formulas=rows.map(row=>{const url=row[j];return [typeof url==='string'&&url.startsWith('https://')?'=HYPERLINK("'+url.replaceAll('"','""')+'","Open source")':null]});r.format.font.color='#096F87';
-  }
-  if(/price|^q1$|^q3$|^median$|^q1 local|^q3 local/.test(h.toLowerCase())&&!/raw|band|Suggested/i.test(h))r.setNumberFormat('#,##0.00;[Red](#,##0.00);0.00');
-  if(/UTC/.test(h))r.setNumberFormat('yyyy-mm-dd hh:mm');
-  if(/Share|rate/i.test(h))r.setNumberFormat('0.0%');
-  if(/Reviews|Products|Sample|sample|count|Count|Exposures|Overlap|claims|Claims|ASIN count|mentions|denominator|lower bound|Distinct|Relevant|Local prices|Raw cards|Unique products|Detail success|Detail targets/i.test(h)&&!(/title|URL|Status|Date|UTC/.test(h)))r.setNumberFormat('#,##0');
+function sheet(name,title,subtitle,widths,end){
+ const s=wb.worksheets.add(name);
+ s.showGridLines=false;s.tabColor=teal;
+ s.getRange('A1:F'+end).format={fill:white,font:font(),rowHeight:24,verticalAlignment:'center'};
+ widths.forEach((w,i)=>{const c='ABCDEF'[i];s.getRange(c+'1:'+c+end).format.columnWidth=w;});
+ strip(s,1,'  AI GLASSES     /     21–22 NOV 2026 UTC     /     HISTORICAL STUDY',navy,'#ADE0D5',10,23,true);
+ strip(s,2,'  '+title,navy,white,17,38,true);
+ strip(s,3,'  '+subtitle,light,muted,11,32);
+ s.freezePanes.freezeRows(3);
+ return s;
+}
+function table(s,row,header,body){
+ const h=s.getRange('A'+row+':F'+row);
+ h.values=[header];h.format={fill:teal,font:font(white,10,true),wrapText:true,verticalAlignment:'center',rowHeight:34};
+ body.forEach((r,i)=>{
+  const t=i+row+1,x=s.getRange('A'+t+':F'+t);
+  x.values=[r];x.format={fill:i%2?white:'#F1F7F7',font:font(blue,11),verticalAlignment:'center',wrapText:true,rowHeight:29};
+  s.getRange('A'+t).format.font=font(ink,11,true);s.getRange('B'+t+':C'+t).setNumberFormat(num);
  });
- specs[name]={headers,rows,widths,last,end};return s;
 }
-for(const t of tables){
- let [headers,...rows]=t.rows;
- if(t.name==='Product samples'){
-  headers=[...headers,'Price band','Badges','Seller','Shipping','BSR text','Feature tags','Detail captured UTC','Detail source ID'];
-  rows=rows.map((r,i)=>{const p=a.rows[i],v=p.price,edges=p.currency==='JPY'?[0,5000,10000,20000,40000,80000]:[0,30,60,100,200,400];let b=Number.isFinite(v)?edges.findLast(x=>v>=x):null;let upper=edges[edges.indexOf(b)+1];return [...r,b==null?'No observed price':`${p.currency} ${b}${upper?'–<'+upper:'+'}`,p.badges,p.seller,p.shipping,p.bsr,p.features,p.detailCapturedAt,p.detailArtifactId]});
- }
- if(t.name==='Detail fields'){
-  headers=[...headers,'Product URL','Shipping','Coupon','Specifications'];rows=rows.map((r,i)=>[...r,a.details[i]?.source?.url,a.details[i]?.product?.shipping,a.details[i]?.product?.coupon,a.details[i]?.product?.specifications]);
- }
- if(t.name==='Risks'){headers=headers.slice(0,4);rows=rows.map(r=>r.slice(0,4));}
- if(t.name==='Feature claims')rows=rows.map(r=>[...r.slice(0,6),'Seller claims; not performance tested']);
- if(t.name==='Rank sources')rows=rows.map(r=>[...r.slice(0,7),'Observed route and bounded page sample; does not establish complete category coverage.']);
- table(t.name,headers,rows);
+function fx(s,cell,x,format=num){
+ const r=s.getRange(cell);r.formulas=[['='+x]];r.setNumberFormat(format);r.format.font=font(ink,11,true);
 }
-const entry=[
- ['01 · Define','US core camera SKU','USD 69.99 proposed','Physical capture button, visible recording state and phone export','Product specification, sample test flow and supported-phone list','Approve the core capture-to-phone experience'],
- ['02 · Launch test','One core configuration','USD 59.99–89.99 planning corridor','Real recording footage, export walkthrough and clear package contents','Listing media, setup instructions and support issue taxonomy','Use the same promise in product, listing and support'],
- ['03 · Extend','UK version','GBP 59.99 proposed','Reuse proven hardware; localize packaging and support','UK-specific content and delivery/currency evidence','Expand after the core platform is stable'],
- ['04 · Localize','Japan version','JPY 9,980 proposed','Japanese onboarding, compatibility and fit information','Japanese operating guide and local support workflow','Treat localization as part of the product'],
- ['05 · Upgrade','Storage, lens or accessory variants','No fixed price','Make the upgrade visible and understandable','Version comparison and differentiated content','Add variants after the core SKU works'],
- ];
- table('SKU and entry plan',['Stage','SKU / market','Planning price','Product and content action','Deliverable','Decision'],entry);
- const factors=[
- ['Market capacity',20,null,'Unassessed','39/67 US camera listings show labels; visible monthly lower bound 10,950.','No complete market denominator; no capacity score inferred.'],
- ['Competition',20,65,'Analyst score','US camera median 31 reviews; 20 low-review listings carry purchase labels.','65 when >=10 low-review label-bearing listings and median reviews <100.'],
- ['Profit',20,null,'Excluded','Excluded at user request.','Weight remains recorded and is not redistributed.'],
- ['Differentiation',15,75,'Analyst score','Three reviewed camera-glasses cases point to export, app instructions or battery experience.','75 for >=2 documented same-type cases; direction clarity, not prototype performance.'],
- ['Buyer pain clarity',10,80,'Analyst score','Six individually summarized cases, including three camera-glasses cases in the original study.','80 for >=3 concrete same-type cases; does not estimate prevalence.'],
- ['Supply feasibility',10,null,'Unassessed','Product requirements defined; no supplier prototype or delivery record.','No feasibility score inferred from competitor availability.'],
- ['Compliance / IP',5,null,'Unassessed','No proposed-model documentation supplied.','Risk controls do not establish regulatory approval.'],
- ];
-const sc=table('Opportunity score',['Factor','Original weight','Analyst score 0–100','Weighted points','Assessed weight','Status','Evidence','Scoring basis'],factors.map(x=>[x[0],x[1],x[2],null,null,x[3],x[4],x[5]]));
-sc.getRange('C8:C14').format.fill=C.gold;sc.getRange('C8:C14').format.font.color='#1764A2';sc.getRange('C10').format.fill='#E8ECEF';
-for(let r=8;r<=14;r++){
- if(r!==10)sc.getRange(`F${r}`).formulas=[[`=IF(ISNUMBER(C${r}),"Analyst score","Unassessed")`]];
- sc.getRange(`D${r}`).formulas=[[`=IF(F${r}="Excluded","Excluded",IF(ISNUMBER(C${r}),B${r}*C${r}/100,"Unassessed"))`]];
- sc.getRange(`E${r}`).formulas=[[`=IF(F${r}="Excluded",0,IF(ISNUMBER(C${r}),B${r},0))`]];
+function chart(s,title,src,from,to){
+ const c=s.charts.add('bar',src);c.title=title;c.setPosition(from,to);
+ c.titleTextStyle.fontSize=13;c.xAxis={axisType:'textAxis',textStyle:{fontSize:10}};
+ c.yAxis={numberFormatCode:'0',numberFormatSourceLinked:false,textStyle:{fontSize:10}};
+ c.legend={position:'bottom',textStyle:{fontSize:10}};
+ c.series.items.forEach((x,i)=>x.fill=i?teal:'#9BB6C0');return c;
 }
-sc.getRange('A17').values=[['Partial points / assessed weight']];sc.getRange('D17').formulas=[['=SUM(D8:D14)']];sc.getRange('E17').formulas=[['=SUM(E8:E14)']];sc.getRange('G17').values=[['Not a score out of 100; full-score entry thresholds do not apply.']];sc.getRange('G17:H18').merge();sc.getRange('G17:H18').format.wrapText=true;sc.getRange('D8:D17').setNumberFormat('0.00');
-sc.getRange('C8:C14').dataValidation={rule:{type:'decimal',operator:'between',formula1:0,formula2:100}};
-const sample=sheets['Product samples'];let imageCount=0;
-for(let i=0;i<a.rows.length;i++){
- const id=manifest.samples?.[i]||manifest.products[`${a.rows[i].market}:${a.rows[i].asin}`],im=manifest.images[id];
- if(im){const m=await sharp(Buffer.from(im.data.split(',')[1],'base64')).metadata();const ratio=Math.min(100/m.width,85/m.height);sample.images.add({dataUrl:im.data,anchor:{from:{row:i+7,col:2,rowOffsetPx:8,colOffsetPx:6},extent:{widthPx:Math.round(m.width*ratio),heightPx:Math.round(m.height*ratio)}}});imageCount++;}
+const decision=sheet('Decision','Hold launch. Test one phone workflow.','US camera listings • Observed label coverage by rating or review count',[27,15,15,17,17,26],24);
+const price=sheet('Prices','Where does the prototype fit?','USD listing prices • A price anchor is a hypothesis about the offer',[26,16,15,18,18,23],27);
+const reach=sheet('Coverage','Coverage varied sharply by site','Unique pairs count a product once per site. Successful detail checks use the same denominator.',[23,19,20,19,18,17],29);
+const notes=sheet('Evidence','Why test file export?','Review themes from eight non-US sites • Three stars or fewer • Overlapping tags',[29,16,18,16,14,24],23);
+const group=(label,r,comment)=>[label,r.listings,r.labelled,null,r.medianUSD,comment];
+table(decision,5,['US sample','Listings','Labelled','Label share','Median USD','Interpretation'],[
+ group('Below 50',u.below50,'Lower count'),
+ group('50 or more',u.atLeast50,'Higher count'),
+ ['All camera listings',null,null,null,u.all.medianUSD,'Original group']
+]);
+for(const c of ['B','C'])fx(decision,c+'8','SUM('+c+'6:'+c+'7)');
+for(const i of [6,7,8])fx(decision,'D'+i,'C'+i+'/B'+i,pct);
+decision.getRange('E6:E8').setNumberFormat(money);
+decision.getRange('A8:F8').format.fill=light;
+decision.getRange('F6:F8').format.horizontalAlignment='center';
+decision.getRange('A10').values=[['Gap in percentage points']];decision.getRange('A10').format.font=font(ink,10,true);
+fx(decision,'B10','(D7-D6)*100','0.0');
+decision.mergeCells('C10:F10');decision.getRange('C10').values=[['Higher-count share less lower-count share']];
+decision.getRange('A10:F10').format.fill=gold;
+decision.getRange('C10:F10').format.horizontalAlignment='center';
+chart(decision,'Listings with a visible monthly label',decision.getRange('A5:C7'),'A12','F19');
+strip(decision,20,'  Meaning  /  The lower-count group has fewer labels proportionally. Counts do not establish product age or launch odds.',light,ink,11,38);
+strip(decision,21,'  Trial  /  Ask first-time users to record, transfer and find a clip on the same phone. Compare time, errors and unaided completion with another model.',white,ink,11,42);
+strip(decision,22,'  Stop rule  /  Drop the claim if both products perform equally well. Test price acceptance separately before committing to stock.',gold,ink,11,40);
+strip(decision,23,'  Read next  /  Prices covers exclusions. Coverage shows sampling depth. Evidence explains the source limits.',white,muted,10,32);
+strip(decision,24,'  Blue numbers come from the historical summary. Dark calculated numbers use worksheet formulas.',light,muted,10,27);
+const labels=['Below $60','$60 to below $100','$100 or more'];
+table(price,5,['US band','Listings','Labelled','Sample share','Median USD','Label share'],u.bands.map((r,i)=>group(labels[i],r,null)));
+for(const i of [6,7,8]){
+ fx(price,'D'+i,'B'+i+'/Decision!B8',pct);fx(price,'F'+i,'C'+i+'/B'+i,pct);
 }
-function chart(sheet,title,source,start,end){
- const c=sheet.charts.add('bar',source);c.title=title;c.setPosition(start,end);c.titleTextStyle.typeface='Arial';c.titleTextStyle.fontSize=14;c.xAxis={axisType:'textAxis',textStyle:{typeface:'Arial',fontSize:11}};c.yAxis={numberFormatCode:'0',numberFormatSourceLinked:false,textStyle:{typeface:'Arial',fontSize:11}};c.legend={position:'bottom',textStyle:{typeface:'Arial',fontSize:11}};
- c.series.items.forEach((s,i)=>s.fill=i?'#9CBCC3':C.teal);return c;
+price.getRange('E6:E8').setNumberFormat(money);
+table(price,10,['Separate selection','Listings','Labelled','Label share','Median USD','Median shift'],[
+ group('Successful details',u.detailOK,null),group('Clearer category',u.withoutTwoAmbiguous,null),group('No deal badge',u.withoutDealBadge,null)]);
+for(const i of [11,12,13]){
+ fx(price,'D'+i,'C'+i+'/B'+i,pct);fx(price,'F'+i,'E'+i+'-Decision!E8',money);
 }
-const dash=sheets['Decision dashboard'];dash.showGridLines=false;dash.tabColor=C.teal;
-dash.getRange('A1:P66').format={font:{name:'Arial',size:11,color:C.ink},rowHeight:24,columnWidth:10,fill:C.white,verticalAlignment:'center'};
-dash.mergeCells('B2:O3');dash.getRange('B2').values=[['AI GLASSES | PRODUCT OPPORTUNITY']];dash.getRange('B2:O3').format={fill:C.deep,font:{name:'Arial',size:16,bold:true,color:C.white}};
-dash.mergeCells('B5:O6');dash.getRange('B5').values=[['Lead with one US everyday camera-glasses SKU, built around recording and straightforward phone export.']];dash.getRange('B5:O6').format.wrapText=true;dash.getRange('B5:O6').format.font={name:'Arial',size:14,bold:true,color:C.deep};
-for(const [range,label,value] of [['B8:D8','PRODUCT RECORDS',1761],['F8:H8','SUCCESSFUL DETAILS',1005],['J8:L8','US CAMERA MEDIAN',66.99],['N8:O8','SITES',9]]){
- dash.mergeCells(range);dash.getRange(range).values=[[label]];dash.getRange(range).format.font={name:'Arial',size:10,bold:true,color:C.muted};let next=range.replaceAll('8','9');dash.mergeCells(next);dash.getRange(next).values=[[value]];dash.getRange(next).format.font={name:'Arial',size:16,bold:true,color:C.teal};if(value===66.99)dash.getRange(next).setNumberFormat('"USD "0.00');
+price.getRange('E11:E13').setNumberFormat(money);
+strip(price,14,'  Each row starts from the original 67. The clearer category drops phone shutter and voice recording cases. No deal badge excludes 33 Black Friday listings.',light,ink,11,40);
+chart(price,'US listing counts by price band',price.getRange('A5:C8'),'A16','F23');
+table(price,24,['Distinct observations','Search USD','Offer USD','Difference','Concept USD','Concept vs median'],
+ [['Single price conflict',u.searchUSD,u.detailOfferUSD,null,u.conceptUSD,null]]);
+price.getRange('B25:F25').setNumberFormat(money);
+fx(price,'D25','C25-B25',money);fx(price,'F25','E25-Decision!E8',money);
+strip(price,26,'  The two amounts for one item conflict. The final price is unknown. The separate concept price had just one exact match and that detail check failed.',gold,ink,11,41);
+strip(price,27,'  Reported medians are inputs. They require the original price observations to reconstruct. Half cents round up.',white,muted,10,31);
+table(reach,5,['Site','Site–item pairs','Successful pairs','Success rate','Raw rows','Extra rows'],
+ a.sites.map(r=>[r.site,r.pairs,r.details,null,r.rows,null]));
+reach.getRange('A15').values=[['All sites']];reach.getRange('A15:F15').format.fill=light;
+for(const c of ['B','C','E'])fx(reach,c+'15','SUM('+c+'6:'+c+'14)');
+for(let i=6;i<=15;i++){fx(reach,'D'+i,'C'+i+'/B'+i,pct);fx(reach,'F'+i,'E'+i+'-B'+i);}
+chart(reach,'Distinct pairs and successful details by site',reach.getRange('A5:C14'),'A17','F27');
+strip(reach,28,'  One German pair appears twice. The totals use distinct site–item pairs. Repeat attempts do not increase the success count.',light,ink,11,39);
+strip(reach,29,'  Sampling depth reflects collection choices. Higher coverage cannot establish higher demand.',gold,ink,11,33);
+table(notes,5,['Low-star scope','Records','Files / video','Connection','Both','Either theme'],
+ [['All groups',a.nonUS.low.records,a.nonUS.low.recording,a.nonUS.low.connection,a.nonUS.low.both,null],
+ ['Camera subset',a.nonUS.cameraLow.records,a.nonUS.cameraLow.recording,a.nonUS.cameraLow.connection,a.nonUS.cameraLow.both,null]]);
+for(const i of [6,7])fx(notes,'F'+i,'C'+i+'+D'+i+'-E'+i);
+notes.getRange('A9:C9').values=[['Distinct reviews',a.nonUS.records,'Low-star share']];
+notes.getRange('C9').format.horizontalAlignment='center';notes.getRange('B9').setNumberFormat(num);notes.getRange('B9').format.font=font(blue);fx(notes,'D9','B6/B9',pct);
+strip(notes,10,'  Count the overlap once. The camera group sits inside the first row. Mentions are possible test topics, not verified defects.',light,ink,11,38);
+strip(notes,12,'  SOURCES AND LIMITS',teal,white,11,28,true);
+[
+ 'Source  /  Archived public Amazon search and detail observations. Cross-site results are descriptive. The US camera group uses one delivery area and USD.',
+ 'Window  /  '+a.startUTC+'  to  '+a.endUTC+'. All prices and label observations refer to this historical period.',
+ 'Skydive 浏览器观察（2026-12-20）  /  Only one product identity matched. Delivery to China was unavailable and no price was visible. This cannot establish a historical offer.',
+ 'Competition  /  Ratings and reviews are cumulative. Monthly labels measure page visibility. Missing labels leave purchase activity unknown.',
+ 'Scope  /  No matching US review records. Tags may overlap. Sales, demand, conversion, willingness to pay and profit were not measured.',
+ 'Reproducibility  /  Aggregate counts allow recalculation of shares, gaps and overlap. Independent verification of tags, grouping and price medians requires the underlying study.',
+ 'Ordinary example  /  A Bluetooth label alone cannot confirm an onboard camera. Keep ambiguous listings outside a strict feature comparison.'
+].forEach((v,i)=>strip(notes,13+i,'  '+v,i%2?white:light,ink,11,46));
+strip(notes,21,'  PUBLIC EDITION    /    Aggregate counts and original analysis only',navy,white,11,30,true);
+// Keep the runtime's diagnostic sidecar outside the public example.
+const staging=await fs.mkdtemp(path.join(tmpdir(),'aggregate-workbook-'));
+await (await SpreadsheetFile.exportXlsx(wb)).save(path.join(staging,'data.xlsx'));
+await fs.copyFile(path.join(staging,'data.xlsx'),path.join(folder,'data.xlsx'));
+for(const [s,n] of [[decision,24],[price,27],[reach,29],[notes,21]]){
+ if(s!==decision&&!process.env.CASE_QA_DIR)continue;
+ const blob=await wb.render({sheetName:s.name,range:'A1:F'+n,scale:1.1,format:'png'});
+ const bytes=new Uint8Array(await blob.arrayBuffer());
+ if(s===decision)await fs.writeFile(path.join(folder,'workbook-preview.png'),bytes);
+ if(process.env.CASE_QA_DIR)await fs.writeFile(path.join(process.env.CASE_QA_DIR,s.name+'.png'),bytes);
 }
-dash.mergeCells('B11:O12');dash.getRange('B11').values=[['Proposed US planning price: USD 69.99. Capture: 21–22 November 2026. Purchase labels describe observed lower-bound signals; profit modeling is excluded.']];dash.getRange('B11:O12').format.wrapText=true;dash.getRange('B11:O12').format.fill=C.pale;
-const market=sheets['Market signals'];chart(dash,'Camera entry signals by site',[market.getRange('B7:B16'),market.getRange('F7:F16')],'B14','I29');
-const review=sheets['Review themes'];chart(dash,'Low-star review themes (mentions)',[review.getRange('A7:A15'),review.getRange('B7:B15')],'J14','Q29');
-const price=sheets['Price bands'];chart(dash,'US price bands (observed listings)',[price.getRange('C7:C13'),price.getRange('D7:D13')],'B31','I46');
-const overview=sheets['Overview'];chart(dash,'Nine-site sample and detail coverage',[overview.getRange('A7:A16'),overview.getRange('D7:D16'),overview.getRange('G7:G16')],'J31','Q46');
-dash.mergeCells('B48:O49');dash.getRange('B48').values=[['READING PATH | Conclusions → Opportunities → Product definition → SKU and entry plan → Opportunity score → Go No-Go. Full sample and source sheets follow the analysis.']];dash.getRange('B48:O49').format.wrapText=true;dash.getRange('B48:O49').format.fill=C.pale;
-dash.mergeCells('B51:O52');dash.getRange('B51').values=[['Opportunity score restores the original seven factors. Only supported dimensions are scored: 32.25 points over 45 assessed weight. Missing factors stay unassessed; the excluded profit weight is not redistributed.']];dash.getRange('B51:O52').format.wrapText=true;
-dash.getRange('B51').values=[['Opportunity score restores the original seven factors. See that sheet for editable analyst scores and calculated partial points. Missing factors stay unassessed; the excluded profit weight is not redistributed.']];
-dash.getRange('B9').formulas=[["=SUM(Overview!D8:D16)"]];dash.getRange('F9').formulas=[["=SUM(Overview!G8:G16)"]];dash.getRange('J9').formulas=[["=Competition!G8"]];dash.getRange('N9').formulas=[["=COUNTA(Overview!A8:A16)"]];
-dash.getRange('B54').values=[['WORKBOOK NAVIGATION']];dash.getRange('B54').format.font.bold=true;
-order.slice(1).forEach((n,i)=>{const row=56+Math.floor(i/2),left=i%2?'J':'B',right=i%2?'O':'G';dash.mergeCells(`${left}${row}:${right}${row}`);dash.getRange(`${left}${row}`).formulas=[[`=HYPERLINK("#'${n}'!A1","${n}")`]];dash.getRange(`${left}${row}:${right}${row}`).format.font.color=C.teal;});
-dash.freezePanes.freezeRows(3);
-specs['Decision dashboard']={last:68,end:'Q'};
-await wb.recalculate();
-assert.equal(sc.getRange('D17').values[0][0],32.25);assert.equal(sc.getRange('E17').values[0][0],45);
-sc.getRange('C9').values=[[0]];await wb.recalculate();assert.equal(sc.getRange('D17').values[0][0],19.25);sc.getRange('C9').values=[[65]];await wb.recalculate();
-assert.equal(sc.getRange('D17').values[0][0],32.25);assert.equal(imageCount,1761);
-assert.equal(dash.getRange('B9').values[0][0],1761);assert.equal(dash.getRange('F9').values[0][0],1005);
-sc.getRange('C10').values=[[100]];await wb.recalculate();assert.equal(sc.getRange('D17').values[0][0],32.25);sc.getRange('C10').values=[[null]];await wb.recalculate();
-await fs.mkdir(outputDir,{recursive:true});await (await SpreadsheetFile.exportXlsx(wb)).save(out);console.log(JSON.stringify({output:out,sheets:order.length,images:imageCount,charts:4,partialScore:32.25}));
-for(const n of order){
- try{const range=n==='Decision dashboard'?'A1:Q68':`A1:${col(Math.min(specs[n].headers.length-1,7))}${Math.min(specs[n].last,11)}`;const image=await wb.render({sheetName:n,range,scale:1,format:'png'});await fs.writeFile(path.join(qa,n.replaceAll(' ','_')+'.png'),new Uint8Array(await image.arrayBuffer()));console.log('rendered',n);}catch(e){console.log('render-error',n,e.message);throw e;}
-}
-const scorePreview=await wb.render({sheetName:'Opportunity score',range:'A12:H18',scale:1,format:'png'});await fs.writeFile(path.join(qa,'Score_totals.png'),new Uint8Array(await scorePreview.arrayBuffer()));
-await fs.writeFile(path.join(qa,'checks.json'),JSON.stringify({sheets:order.length,images:imageCount,charts:4,partialScore:sc.getRange('D17').values[0][0],assessedWeight:sc.getRange('E17').values[0][0]},null,2));

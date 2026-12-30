@@ -35,6 +35,11 @@ class Brief(unittest.TestCase):
         self.assertIn("1/2", text)
         self.assertNotIn("眼镜", text)
 
+    def test_decision_instructions(self):
+        md = (skill / "SKILL.md").read_text()
+        for phrase in ("款数少不能说明竞争小", "不能从中推算转化率", "小批试卖", "待验证假设"):
+            self.assertIn(phrase, md)
+
     def test_starters_and_links(self):
         md = (skill / "SKILL.md").read_text()
         starters = md.split("examples_zh:")[1].split("examples_en:")[0].strip().splitlines()

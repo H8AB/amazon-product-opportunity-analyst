@@ -4,6 +4,14 @@
 
 English is the default for the skill, guide, report and workbook. Read [SKILL.md](SKILL.md) and [frameworks](references/frameworks.md) before a live study.
 
+## Try a 30-listing US example in Chinese
+
+[WorkBuddy 中文版](platforms/workbuddy-zh/h8ab-amazon-product-opportunity-analyst-zh/README.zh-CN.md) · [30 款历史样本汇总](platforms/workbuddy-zh/h8ab-amazon-product-opportunity-analyst-zh/references/us30.md)
+
+Download the Chinese ZIP from [the WorkBuddy v0.1.5 release](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/workbuddy-v0.1.5). Ask whether $69.99 is worth testing. The included November 22, 2026 example works without a live connection. Request a one-page comparison to see price bands offline. Full illustrated reports and live collection remain separate options. The English package below is unchanged.
+
+To build the Chinese package, run `python3 scripts/package_zh.py`. To test it, run `python3 -B scripts/test_brief.py`.
+
 ## Open the AI glasses study offline
 
 **Hold the US launch and test the recording workflow.** In the November 2026 sample, monthly labels appeared on 20 of 42 listings below 50 ratings or reviews, compared with 19 of 25 in the higher-count group. That difference challenges an easy-entry thesis. It cannot establish sales.

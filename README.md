@@ -8,7 +8,7 @@ English is the default for the skill, guide, report and workbook. Read [SKILL.md
 
 [WorkBuddy 中文版](platforms/workbuddy-zh/h8ab-amazon-product-opportunity-analyst-zh/README.zh-CN.md) · [30 款历史样本汇总](platforms/workbuddy-zh/h8ab-amazon-product-opportunity-analyst-zh/references/us30.md)
 
-Download the Chinese ZIP from [the WorkBuddy v0.1.6 release](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/workbuddy-v0.1.6). Ask whether $69.99 is worth testing. The included November 22, 2026 example works without a live connection. Request a one-page comparison to see price bands offline. Full illustrated reports and live collection remain separate options. The English package below is unchanged.
+Download the Chinese ZIP from [the WorkBuddy v0.1.7 release](https://github.com/H8AB/amazon-product-opportunity-analyst/releases/tag/workbuddy-v0.1.7). Ask whether $69.99 is worth testing. The included November 22, 2026 example works without a live connection. Request a one-page comparison to see price bands offline. Full illustrated reports and live collection remain separate options. The English package below is unchanged.
 
 To build the Chinese package, run `python3 scripts/package_zh.py`. To test it, run `python3 -B scripts/test_brief.py`.
 

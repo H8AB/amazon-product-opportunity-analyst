@@ -7,28 +7,41 @@ from pathlib import Path
 DEMO = {
     "title": "美国站 · AI 拍摄眼镜",
     "source": "2026-11-22 历史样本 · Amazon US · USD",
-    "decision": "69.99 美元值得再看，暂缓打样",
-    "reason": "60 至不足 80 美元的 7 款中，6 款显示月购提示。样本偏小。促销或共享评价都可能影响判断。",
-    "next": "先查这一档两款评价数少于 50 的商品是否属于同一父体，再看优惠结束后是否仍有月购提示。",
+    "decision": "69.99 美元，暂缓打样",
+    "reason": "目标价所在档的 7 款中有 6 款显示月购提示，样本较少，尚不能推断转化率。",
+    "next": "核查目标档中评价少的两款是否属于同一父体，再看优惠结束后月购提示是否还在。",
     "bands": [["低于 60", 13, 8, 2, 1], ["60 至不足 80", 7, 6, 2, 2], ["80 及以上", 10, 6, 9, 5]],
 }
 
-STYLE = """
-*{box-sizing:border-box}body{margin:0;color:#15343d;background:#f3f5f1;
-font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
-main{margin:3vh auto;max-width:720px;background:white;border-radius:18px;overflow:hidden}
-header,section,footer{padding:20px clamp(16px,4vw,32px)}
-header{background:#123c42;color:white}header small{color:#bde7da}
-h1{font-size:clamp(21px,4vw,30px);line-height:1.35;margin:12px 0}
-h2{font-size:17px;margin:0}p{margin:6px 0}small{font-size:13px;color:#4c656d}
-details{border-bottom:1px solid #dbe4e3}summary{padding:13px 0;cursor:pointer}
-summary:hover,summary:focus-visible{color:#007365}strong{float:right;font-variant-numeric:tabular-nums}
-i{display:block;height:8px;background:#e3eeed;border-radius:5px;margin-top:7px}
-b{display:block;height:100%;background:#00806c;border-radius:5px}
-details p{padding-bottom:10px;font-size:14px}
-aside{padding:14px;background:#ecf7f4;border-radius:10px;margin-top:15px}
-footer{padding-top:0} @media(max-width:520px){main{margin:0;border-radius:0}}
-@media print{details p{display:block}header{background:white;color:#15343d}header small{color:#15343d}}
+STYLE = """*{box-sizing:border-box}body{margin:0;padding:3.5vw 14px;background:#edf1f4;color:#16304a;font:16px/1.55 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:850px;margin:auto;background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px #152d4910}
+header,section,footer{padding:26px clamp(18px,5vw,44px)}
+header{background:#102b43;color:#fff;border-top:6px solid var(--bright)}
+small,footer{font-size:13px;color:#52657b}header small{color:#bccee0}header strong{color:var(--bright);font-size:14px;letter-spacing:.08em}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.35;letter-spacing:-.02em;margin:14px 0 8px;text-wrap:balance}
+h2{font-size:19px;line-height:1.4;margin:0 0 6px}p{margin:4px 0}
+header p{color:#deebf5}section{padding-bottom:14px}footer{padding-top:8px}
+.inset{background:#f0f6f8;border-left:4px solid var(--tone);padding:14px 18px;margin:20px 0 0}
+.inset b{display:block;font-size:14px;color:var(--tone);margin-bottom:3px}
+.row,.inset{break-inside:avoid}.line{display:flex;align-items:baseline;gap:6px 14px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:540px){body{padding:0}main{border-radius:0}header,section{padding-top:20px}.line{gap:4px 10px}}
+@media print{@page{margin:12mm}body{padding:0;background:white}main{box-shadow:none;border-radius:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+:root{--bright:#8ae7d5;--tone:#00756a}
+summary{cursor:pointer;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover,summary:focus-visible{color:var(--tone)}
+summary:before{content:"＋";float:left;margin-right:7px;color:var(--tone)}
+details[open] summary:before{content:"−"}
+details{border-bottom:1px solid #dae4e8}
+.track{display:flex;align-items:center;gap:16px;margin-top:5px}
+.track i{flex:1;height:12px;background:#e5edf0;border-radius:3px}
+.track b{display:block;height:100%;background:var(--tone);border-radius:3px}
+.track strong{min-width:68px;text-align:right;color:var(--tone)}
+details p{padding-bottom:12px;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 20px;padding:18px 0 0;font-size:14px}
+.stats strong{font-size:24px;line-height:1.3;display:block}
+@media print{summary:before{content:none}details{break-inside:avoid}}
 """
 
 
@@ -58,23 +71,27 @@ def render(data):
         both += overlap
         extra = (f"评价数少于 50 的 {few} 款中，有 {overlap} 款显示月购提示。"
                  if few else "本档没有评价数少于 50 的商品。")
-        rows.append(f"""<details><summary><strong>{marked} / {n}</strong>{escape(name)}
-<i aria-hidden="true"><b style="width:{100*marked/n:.2f}%"></b></i></summary>
+        rows.append(f"""<details><summary>
+<span class="line"><b>{escape(name)}</b><span>{marked} / {n} 款</span></span>
+<span class="track"><i aria-hidden="true"><b style="width:{100*marked/n:.4f}%"></b></i>
+<strong>{100*marked/n:.1f}%</strong></span></summary>
 <p>{extra} 本档有 {n-marked} 款未显示提示。</p></details>""")
     title = field("title")
-    low_text = (f"评价数少于 50 的 {low} 款中，{both} 款显示提示。" if low else "")
-    return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    low_text = (f"评价数少于 50 的 {low} 款中，{both} 款显示提示。" if low else "没有评价数少于 50 的样本。")
+    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
-<title>{title} · 选品速览</title><style>{STYLE}</style>
-<main><header><div>{title}　·　{total} 款</div><small>{field('source')}</small>
+<title>{title} · 选品速览</title><style>{STYLE}</style></head>
+<body><main><header><div class="line"><strong>{title}　·　{total} 款</strong><small>{field('source')}</small></div>
 <h1>{field('decision')}</h1><p>{field('reason')}</p></header>
-<section><h2>哪些价格段能看到月购提示？</h2>
-<small>显示提示的款数 / 该档款数　·　点开看评价数少于 50 的款数</small>
+<section><h2>各价格段的月购提示覆盖率</h2>
+<small>有提示 / 总款数　·　展开看少于 50 条评价的商品</small>
 {''.join(rows)}
-<p>共 {labels}/{total} 款显示提示。{low_text}</p>
-<aside><h2>下一步</h2>{field('next')}</aside></section>
-<footer><small>页面提示只反映可见购买信号。未显示不等于没有销量。不同商品可能共用评价，样本占比不能代表市场份额。</small></footer></main></html>"""
+<div class="stats" aria-label="{low_text}"><div><strong>{labels}/{total}</strong>全部样本有提示</div>
+<div><strong>{str(both)+'/'+str(low) if low else '无样本'}</strong>评价少于 50 条的样本有提示</div></div>
+
+<div class="inset"><b>下一步核实</b>{field('next')}</div></section>
+<footer>未显示提示不等于没有销量。商品可能共用评价，提示覆盖率不能代表转化率或市场份额。</footer></main></body></html>"""
 
 
 def main():

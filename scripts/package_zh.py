@@ -9,7 +9,7 @@ files = ["README.zh-CN.md", "SKILL.md", "scripts/brief.py"] + [
     for name in ("ai-glasses-case", "frameworks", "mcp-and-evidence", "quick", "report-experience", "us30")
 ]
 if __name__ == "__main__":
-    dst = root / "dist" / "Amazon产品机会分析师-0.1.6.zip"
+    dst = root / "dist" / "Amazon产品机会分析师-0.1.7.zip"
     dst.parent.mkdir(exist_ok=True)
     with ZipFile(dst, "w", ZIP_DEFLATED) as package:
         for name in sorted(files):

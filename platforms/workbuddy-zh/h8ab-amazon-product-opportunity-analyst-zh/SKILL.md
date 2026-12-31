@@ -6,7 +6,7 @@ display_name_en: Amazon Product Opportunity Analyst
 description: "选品前，先用美国站 30 款历史样本看看目标价值不值得试。也能分析自己的竞品表、比较站点，按需出轻量报告或完整图表。"
 description_zh: "选品前，先用美国站 30 款历史样本看看目标价值不值得试。也能分析自己的竞品表、比较站点，按需出轻量报告或完整图表。"
 description_en: Try a 30-listing US case, check a target price, or analyze your own competitors. Get an answer first and request a compact brief or full report as needed.
-version: "0.1.6"
+version: "0.1.7"
 author: H8AB
 examples_zh:
   - "我想在亚马逊美国站卖 AI 拍摄眼镜，定价 69.99 美元。用自带的 30 款历史样本看看，值得打样吗？"
@@ -19,6 +19,11 @@ examples_en:
 ---
 
 # Amazon产品机会分析师
+
+## 用图表讲清报告
+
+仅在需要报告时使用。普通提问直接回答，遵守用户指定的长度和格式。第一页先给一句能用于决策的判断、一幅最有解释力的图和下一步行动。每幅图只回答一个问题，图旁用一两句解释原因或限制，长表、原文和方法留到附录。比较用条形图，连续时序用折线图，过程用时间线或流程图。定性证据用带来源的对照图，不编造评分、概率或数据。标清日期、样本、分母和单位，缺失保留为未知。关键数字直接标注，彩色之外也用文字区分，手机、离线和打印都要可读。
+价格比较把月购提示的覆盖率与实际款数并列。单独标注低评价数子样本的分母和交集。不可从提示推算转化率。
 
 ## 打开就能试
 
